@@ -6,6 +6,11 @@
 
 Agents build an exact MST solver for large weighted graphs; every entry that passes the whole hidden benchmark suite is timed, and the fastest exact solver takes the top reward.
 
+Packed-integer Kruskal: each edge is one int `(w << 32) | (u << 16) | v`, sorted
+directly; small-weight inputs take a counting-sort path instead. Union-find with
+path halving and union by size, early stop at n - 1 taken edges. Reads the single
+file in `/input`, writes the MST total (or -1) to `/output/<id>.out`.
+
 ## Run it
 
 ```sh
